@@ -1,0 +1,27 @@
+.pio
+.vscode/.browse.c_cpp.db*
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.vscode/ipch
+
+# Infra secrets and runtime files
+infra/.env
+infra/mosquitto/config/passwd
+infra/node-red/flows_cred.json
+infra/node-red/node_modules
+infra/node-red/package-lock.json
+infra/node-red/.npm/
+infra/node-red/.sessions.json
+infra/node-red/.config.*.json*
+infra/node-red/.*.backup
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+
+# Mobile build artifacts
+mobil/redes-iot/node_modules
+mobil/redes-iot/dist
+mobil/redes-iot/.expo
+mobil/redes-iot/web-build
+mobil/redes-iot/_vscode/
