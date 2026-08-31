@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "author": "BRYAN DANIEL VELASTEGUI LUCERO",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -67.2, "left": 14.44, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -193.3, "left": -38.6, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 51.14,
+      "left": 173.03,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 266.8, "left": -19.2, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 169.2, "left": 215, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 187.2,
+      "left": 124.25,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -353.7, "left": 43.9, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic2", "top": -516.9, "left": 43.9, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v144", "h9.2" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-28.8", "v-105.5", "h67.05" ] ],
+    [ "servo1:PWM", "esp:15", "green", [ "h-38.4", "v-105.4", "h192", "v-48" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "h-9.6", "v-153.6" ] ],
+    [ "oled1:GND", "esp:GND.3", "black", [ "v0" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v0" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v0" ] ],
+    [ "led1:C", "esp:GND.3", "black", [ "v9.6", "h-66.8", "v-201.6" ] ],
+    [ "led1:A", "r1:2", "green", [ "v19.2", "h-38.4", "h-48" ] ],
+    [ "r1:1", "esp:2", "green", [ "h0", "v-57.6" ] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v19.2", "h-192", "v384" ] ],
+    [ "ultrasonic2:VCC", "esp:5V", "red", [ "v19.2", "h-220.8", "v528" ] ],
+    [ "ultrasonic1:TRIG", "esp:14", "gold", [ "v28.8", "h-192.4", "v9.6" ] ],
+    [ "ultrasonic1:ECHO", "esp:27", "orange", [ "v38.4", "h-192.8", "v278.4" ] ],
+    [ "ultrasonic1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "esp:GND.2", "ultrasonic2:GND", "black", [ "v0", "h105.6", "v-345.6", "h-76.8" ] ],
+    [ "ultrasonic2:ECHO", "esp:12", "orange", [ "v38.4", "h-221.6", "v460.8" ] ],
+    [ "ultrasonic2:TRIG", "esp:13", "gold", [ "v28.8", "h-221.2", "v489.6" ] ]
+  ],
+  "dependencies": {}
+}
