@@ -1,0 +1,7 @@
+{
+  "name": "node-red-smart-building",
+  "description": "Node-RED flows for Smart Building IoT demo",
+  "dependencies": {
+    "node-red-contrib-postgresql": "~0.16.2"
+  }
+}

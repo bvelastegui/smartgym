@@ -1,0 +1,56 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    env_file:
+      - .env
+    ports:
+      - "11883:1883"
+      - "19001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+    networks:
+      - iot-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    env_file:
+      - .env
+    volumes:
+      - ./postgres/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - iot-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered
+    env_file:
+      - .env
+    depends_on:
+      mosquitto:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    ports:
+      - "11880:1880"
+    environment:
+      - TZ=America/Guayaquil
+      - FLOWS=flows.json
+    volumes:
+      - ./node-red:/data
+    networks:
+      - iot-net
+
+networks:
+  iot-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
